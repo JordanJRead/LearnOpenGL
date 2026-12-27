@@ -97,6 +97,7 @@
     <None Include="LIBRARIES\Include\giflib-5.2.2\history.adoc" />
     <None Include="LIBRARIES\Include\giflib-5.2.2\Makefile" />
     <None Include="LIBRARIES\Include\giflib-5.2.2\NEWS" />
+    <None Include="assimp-vc143-mtd.dll" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="images\directions.png">
@@ -188,5 +189,9 @@
     <ClInclude Include="Headers\video.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="LIBRARIES\Lib\assimp-vc143-mtd.lib" />
+    <Library Include="LIBRARIES\Lib\glfw3.lib" />
   </ItemGroup>
 </Project>

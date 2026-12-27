@@ -20,11 +20,11 @@ GouraudShader::GouraudShader(std::string_view vertPath, std::string_view fragPat
 	: Shader{ vertPath, fragPath }
 {
 	use();
-	setInt("material.diffuseMap", (int)TextureUtils::Type::diffuse);
-	setInt("material.specularMap", (int)TextureUtils::Type::specular);
-	setInt("material.emissionMap", (int)TextureUtils::Type::emission);
-	setInt("material.reflectionMap", (int)TextureUtils::Type::reflection);
-	setInt("skybox", (int)TextureUtils::Type::skybox);
+	setInt("material.diffuseMap", (int)TextureUtils::TextureType::diffuse);
+	setInt("material.specularMap", (int)TextureUtils::TextureType::specular);
+	setInt("material.emissionMap", (int)TextureUtils::TextureType::emission);
+	setInt("material.reflectionMap", (int)TextureUtils::TextureType::reflection);
+	setInt("skybox", (int)TextureUtils::TextureType::skybox);
 	setFloat("material.shininess", 32);
 
 	unsigned int lights_index = glGetUniformBlockIndex(mID, "Matrices"); //todo chance var name
@@ -98,9 +98,9 @@ void GouraudShader::setUniformMaxSpotLights(int count) const {
 	setInt("maxSpotLights", count);
 }
 
-void GouraudShader::setTexture(unsigned int textureIndex, TextureUtils::Type type) {
+void GouraudShader::setTexture(unsigned int textureIndex, TextureUtils::TextureType type) {
 	glActiveTexture(GL_TEXTURE0 + (int)type);
-	if (type == TextureUtils::Type::skybox) {
+	if (type == TextureUtils::TextureType::skybox) {
 		glBindTexture(GL_TEXTURE_CUBE_MAP, textureIndex);
 	}
 	else {
@@ -109,16 +109,16 @@ void GouraudShader::setTexture(unsigned int textureIndex, TextureUtils::Type typ
 }
 
 void GouraudShader::renderModel(const Model& model, const TEX& environmentCubeMapTex, const TextureUtils::DefaultTextures2D& defaultTextures) {
-	setUniformModel(model.mModel);
-	setTexture(environmentCubeMapTex, TextureUtils::Type::skybox);
+	setUniformModel(model.mModelMatrix);
+	setTexture(environmentCubeMapTex, TextureUtils::TextureType::skybox);
 	for (const Mesh& mesh : model.getMeshes()) {
 		setUniformMaterialShininess(mesh.mShininess == 0 ? 1 : mesh.mShininess);
 		glBindVertexArray(mesh.mVAO);
 
-		setTexture(mesh.getFirstDiffuseMap(), TextureUtils::Type::diffuse);
-		setTexture(mesh.getFirstSpecularMap(), TextureUtils::Type::specular);
-		setTexture(mesh.getFirstEmissionMap(), TextureUtils::Type::emission);
-		setTexture(mesh.getFirstReflectionMap(), TextureUtils::Type::reflection);
+		setTexture(mesh.getFirstDiffuseMap(), TextureUtils::TextureType::diffuse);
+		setTexture(mesh.getFirstSpecularMap(), TextureUtils::TextureType::specular);
+		setTexture(mesh.getFirstEmissionMap(), TextureUtils::TextureType::emission);
+		setTexture(mesh.getFirstReflectionMap(), TextureUtils::TextureType::reflection);
 
 		glDrawElements(GL_TRIANGLES, mesh.mVertexCount, GL_UNSIGNED_INT, 0);
 		glBindVertexArray(0);

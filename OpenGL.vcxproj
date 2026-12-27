@@ -172,6 +172,7 @@
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="assimp-vc143-mtd.dll" />
     <None Include="LIBRARIES\Include\giflib-5.2.2\build.adoc" />
     <None Include="LIBRARIES\Include\giflib-5.2.2\ChangeLog" />
     <None Include="LIBRARIES\Include\giflib-5.2.2\control" />
@@ -219,6 +220,10 @@
     <ClInclude Include="LIBRARIES\Include\giflib-5.2.2\gif_hash.h" />
     <ClInclude Include="LIBRARIES\Include\giflib-5.2.2\gif_lib.h" />
     <ClInclude Include="LIBRARIES\Include\giflib-5.2.2\gif_lib_private.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="LIBRARIES\Lib\assimp-vc143-mtd.lib" />
+    <Library Include="LIBRARIES\Lib\glfw3.lib" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

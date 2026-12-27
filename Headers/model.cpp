@@ -76,15 +76,15 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene) {
 		}
 	}
 	float shininess{ 32 };
-	if (mesh->mMaterialIndex >= 0) { // ?
+	if (mesh->mMaterialIndex >= 0) {
 		aiMaterial* material{ scene->mMaterials[mesh->mMaterialIndex] };
 
-		texture2DIndices.diffuse = loadMaterialTextureIndices(material, aiTextureType_DIFFUSE, TextureUtils::Type::diffuse);
-		texture2DIndices.specular = loadMaterialTextureIndices(material, aiTextureType_SPECULAR, TextureUtils::Type::diffuse);
-		texture2DIndices.emission = loadMaterialTextureIndices(material, aiTextureType_EMISSIVE, TextureUtils::Type::diffuse);
+		texture2DIndices.diffuse = loadMaterialTextureIndices(material, aiTextureType_DIFFUSE, TextureUtils::TextureType::diffuse);
+		texture2DIndices.specular = loadMaterialTextureIndices(material, aiTextureType_SPECULAR, TextureUtils::TextureType::diffuse);
+		texture2DIndices.emission = loadMaterialTextureIndices(material, aiTextureType_EMISSIVE, TextureUtils::TextureType::diffuse);
 
 		// assimp doesn't support reflection maps, so we load reflection maps under the ambient label
-		texture2DIndices.reflection = loadMaterialTextureIndices(material, aiTextureType_AMBIENT, TextureUtils::Type::diffuse);
+		texture2DIndices.reflection = loadMaterialTextureIndices(material, aiTextureType_AMBIENT, TextureUtils::TextureType::diffuse);
 
 		if (AI_SUCCESS != aiGetMaterialFloat(material, AI_MATKEY_SHININESS, &shininess)) {
 			shininess = 32;
@@ -93,7 +93,7 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene) {
 	return Mesh{ vertices, indices, texture2DIndices, shininess };
 }
 
-std::vector<int> Model::loadMaterialTextureIndices(aiMaterial* mat, aiTextureType type, TextureUtils::Type typeName) {
+std::vector<int> Model::loadMaterialTextureIndices(aiMaterial* mat, aiTextureType type, TextureUtils::TextureType typeName) {
 	std::vector<int> textureIndices;
 	for (size_t i{ 0 }; i < mat->GetTextureCount(type); ++i) {
 		aiString texturePath;
@@ -109,22 +109,22 @@ Model::Model(const std::string& path, const Transform& transform, bool usesDynam
 	, mHasBorder{ hasBorder }
 	, mUsesDynamicEnvironment{ usesDynamicEnvironment } {
 	loadModel(path);
-	mModel = glm::mat4(1.0);
-	mModel = glm::translate(mModel, transform.pos);
-	mModel = glm::rotate(mModel, transform.rotation.x, { 1, 0, 0 });
-	mModel = glm::rotate(mModel, transform.rotation.y, { 0, 1, 0 });
-	mModel = glm::rotate(mModel, transform.rotation.z, { 0, 0, 1 });
-	mModel = glm::scale(mModel, transform.scale);
+	mModelMatrix = glm::mat4(1.0);
+	mModelMatrix = glm::translate(mModelMatrix, transform.pos);
+	mModelMatrix = glm::rotate(mModelMatrix, transform.rotation.x, { 1, 0, 0 });
+	mModelMatrix = glm::rotate(mModelMatrix, transform.rotation.y, { 0, 1, 0 });
+	mModelMatrix = glm::rotate(mModelMatrix, transform.rotation.z, { 0, 0, 1 });
+	mModelMatrix = glm::scale(mModelMatrix, transform.scale);
 }
 
 void Model::changeTransform(const Transform& transform) {
 	mTransform = transform;
-	mModel = glm::mat4(1.0);
-	mModel = glm::translate(mModel, transform.pos);
-	mModel = glm::rotate(mModel, transform.rotation.x, { 1, 0, 0 });
-	mModel = glm::rotate(mModel, transform.rotation.y, { 0, 1, 0 });
-	mModel = glm::rotate(mModel, transform.rotation.z, { 0, 0, 1 });
-	mModel = glm::scale(mModel, transform.scale);
+	mModelMatrix = glm::mat4(1.0);
+	mModelMatrix = glm::translate(mModelMatrix, transform.pos);
+	mModelMatrix = glm::rotate(mModelMatrix, transform.rotation.x, { 1, 0, 0 });
+	mModelMatrix = glm::rotate(mModelMatrix, transform.rotation.y, { 0, 1, 0 });
+	mModelMatrix = glm::rotate(mModelMatrix, transform.rotation.z, { 0, 0, 1 });
+	mModelMatrix = glm::scale(mModelMatrix, transform.scale);
 }
 
 const std::vector<Mesh>& Model::getMeshes() const { return mMeshes; }

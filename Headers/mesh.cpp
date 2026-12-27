@@ -40,17 +40,17 @@ Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>&
 
 const TEX& Mesh::getFirstDiffuseMap() const {
 	int textureIndex = mTexture2DIndices.diffuse.size() > 0 ? mTexture2DIndices.diffuse[0] : -1;
-	return gTexture2DManager->getTexture(textureIndex, TextureUtils::Type::diffuse);
+	return gTexture2DManager->getTexture(textureIndex, TextureUtils::TextureType::diffuse);
 }
 const TEX& Mesh::getFirstSpecularMap() const {
 	int textureIndex = mTexture2DIndices.specular.size() > 0 ? mTexture2DIndices.specular[0] : -1;
-	return gTexture2DManager->getTexture(textureIndex, TextureUtils::Type::specular);
+	return gTexture2DManager->getTexture(textureIndex, TextureUtils::TextureType::specular);
 }
 const TEX& Mesh::getFirstEmissionMap() const {
 	int textureIndex = mTexture2DIndices.emission.size() > 0 ? mTexture2DIndices.emission[0] : -1;
-	return gTexture2DManager->getTexture(textureIndex, TextureUtils::Type::emission);
+	return gTexture2DManager->getTexture(textureIndex, TextureUtils::TextureType::emission);
 }
 const TEX& Mesh::getFirstReflectionMap() const {
 	int textureIndex = mTexture2DIndices.reflection.size() > 0 ? mTexture2DIndices.reflection[0] : -1;
-	return gTexture2DManager->getTexture(textureIndex, TextureUtils::Type::reflection);
+	return gTexture2DManager->getTexture(textureIndex, TextureUtils::TextureType::reflection);
 }

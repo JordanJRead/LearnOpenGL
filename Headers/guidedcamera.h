@@ -6,12 +6,12 @@
 #include <vector>
 
 struct Action {
-	enum Type {
+	enum TextureType {
 		move,
 		look
 	};
 
-	Type type;
+	TextureType type;
 	glm::vec3 position;
 	bool needsPermission = true;
 };

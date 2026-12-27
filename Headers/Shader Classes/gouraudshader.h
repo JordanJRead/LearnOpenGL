@@ -32,7 +32,7 @@ protected:
 	void setUniformSpotLights(const std::vector<SpotLight>& spotLights) const;
 	void setUniformMaxSpotLights(int count) const;
 
-	void setTexture(unsigned int textureIndex, TextureUtils::Type type);
+	void setTexture(unsigned int textureIndex, TextureUtils::TextureType type);
 
 	void renderModel(const Model& model, const TEX& environmentCubeMapTex, const TextureUtils::DefaultTextures2D& defaultTextures);
 

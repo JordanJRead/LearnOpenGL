@@ -17,7 +17,7 @@ private:
 
 public:
 	int loadTexture(const std::string& path);
-	const TEX& getTexture(int i, TextureUtils::Type type) const;
+	const TEX& getTexture(int i, TextureUtils::TextureType type) const;
 	Texture2DManager();
 };
 

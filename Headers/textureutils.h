@@ -10,7 +10,7 @@ class TextureData;
 
 namespace TextureUtils {
 
-	enum class Type {
+	enum class TextureType {
 		diffuse,
 		specular,
 		emission,

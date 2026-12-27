@@ -24,6 +24,16 @@ class App;
 class Model;
 
 class Renderer {
+public:
+    void startBlurEffect();
+    void createDynamicCubeMaps(Scene& scene, const Camera& mainCamera);
+    Renderer(int screenWidth, int screenHeight, App& app);
+    void renderScene(const Camera& camera, const Scene& scene, bool drawBorders);
+    void renderInstanced(const Camera& camera, const Scene& scene);
+    void renderGeometry();
+    void renderNormals(const Scene& scene);
+    void renderGif();
+
 private:
     MatrixUniformBuffer mMatrixUniformBuffer;
 
@@ -71,14 +81,4 @@ private:
     void initCubeVertices();
     void initScreenQuad();
     void initDynamicEnvironment();
-
-public:
-    void startBlurEffect();
-    void createDynamicCubeMaps(Scene& scene, const Camera& mainCamera);
-    Renderer(int screenWidth, int screenHeight, App& app);
-	void renderScene(const Camera& camera, const Scene& scene, bool drawBorders);
-    void renderInstanced(const Camera& camera, const Scene& scene);
-    void renderGeometry();
-    void renderNormals(const Scene& scene);
-    void renderGif();
 };

@@ -18,15 +18,6 @@ class Transform;
 class Attenuation;
 
 class Scene {
-private:
-	std::vector<Model> mModels{};
-	std::vector<Model> mTransparentModels{};
-	std::vector<PointLight> mPointLights{};
-	std::vector<SpotLight> mSpotLights{};
-	Model mInstancedModel;
-	DirLight mDirLight{};
-	CubeMap mSkyBoxCubeMap;
-	Model mGouraudObject{ "objects/Sphere/sphere.obj", {{-7.9314, 1.399, 4.2955}, {0.498, 0.498, 0.498}, {0, 0, 0}} };
 
 public:
 	Scene(int screenWidth, int screenHeight, const std::vector<std::string>& skyBoxFilePaths);
@@ -56,6 +47,16 @@ public:
 	const Model& getGouraudModel() const;
 
 	void spinSphere(double deltaTime);
+
+private:
+	std::vector<Model> mModels{};
+	std::vector<Model> mTransparentModels{};
+	std::vector<PointLight> mPointLights{};
+	std::vector<SpotLight> mSpotLights{};
+	Model mInstancedModel;
+	DirLight mDirLight{};
+	CubeMap mSkyBoxCubeMap;
+	Model mGouraudObject{ "objects/Sphere/sphere.obj", {{-7.9314, 1.399, 4.2955}, {0.498, 0.498, 0.498}, {0, 0, 0}} };
 };
 
 #endif

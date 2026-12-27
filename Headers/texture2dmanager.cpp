@@ -38,16 +38,16 @@ const Video& Texture2DManager::getVideoWithIndex(int index) const {
 	return *firstVideo;
 }
 
-const TEX& Texture2DManager::getTexture(int i, TextureUtils::Type type) const {
+const TEX& Texture2DManager::getTexture(int i, TextureUtils::TextureType type) const {
 	if (i < 0 || i >= mTextures.size()) {
 		switch (type) {
-		case TextureUtils::Type::diffuse:
+		case TextureUtils::TextureType::diffuse:
 			return mDefaultTextures.diffuse.mTex;
-		case TextureUtils::Type::specular:
+		case TextureUtils::TextureType::specular:
 			return mDefaultTextures.specular.mTex;
-		case TextureUtils::Type::emission:
+		case TextureUtils::TextureType::emission:
 			return mDefaultTextures.emission.mTex;
-		case TextureUtils::Type::reflection:
+		case TextureUtils::TextureType::reflection:
 			return mDefaultTextures.reflection.mTex;
 		}
 	}

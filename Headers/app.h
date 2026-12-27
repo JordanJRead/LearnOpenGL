@@ -15,6 +15,15 @@ class GLFWwindow;
 
 class App {
     friend class Renderer;
+
+public:
+    GLFWwindow* mWindow;
+    App(int screenWidth, int screenHeight, GLFWwindow* window);
+    void runFrame();
+    ~App() {
+        glfwTerminate();
+    }
+
 private:
     void processInput(GLFWwindow* window, Renderer& renderer);
     static void mouseCallback(GLFWwindow* window, double xPos, double yPos);
@@ -31,14 +40,6 @@ private:
     double mCurrentFrame{};
     double mDeltaTime{};
     double mLastFrame{};
-
-public:
-    GLFWwindow* mWindow;
-    App(int screenWidth, int screenHeight, GLFWwindow* window);
-    void runFrame();
-    ~App() {
-        glfwTerminate();
-    }
 };
 
 #endif

@@ -85,7 +85,7 @@ void Renderer::renderBorders(const Scene& scene) {
     mBorderShader.use();
     for (const Model& model : scene.getModels()) {
         if (model.mHasBorder) {
-            mBorderShader.setUniformModel(model.mModel);
+            mBorderShader.setUniformModel(model.mModelMatrix);
             for (const Mesh& mesh : model.getMeshes()) {
                 glBindVertexArray(mesh.mVAO);
                 glDrawElements(GL_TRIANGLES, mesh.mVertexCount, GL_UNSIGNED_INT, 0);
@@ -96,7 +96,7 @@ void Renderer::renderBorders(const Scene& scene) {
 
     for (const Model& model : scene.getTransparentModels()) {
         if (model.mHasBorder) {
-            mBorderShader.setUniformModel(model.mModel);
+            mBorderShader.setUniformModel(model.mModelMatrix);
             for (const Mesh& mesh : model.getMeshes()) {
                 glBindVertexArray(mesh.mVAO);
                 glDrawElements(GL_TRIANGLES, mesh.mVertexCount, GL_UNSIGNED_INT, 0);
